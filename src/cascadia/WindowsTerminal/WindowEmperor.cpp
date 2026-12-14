@@ -1482,9 +1482,6 @@ LRESULT WindowEmperor::_messageHandler(HWND window, UINT const message, WPARAM c
             if (wParam)
             {
                 LOG_IF_FAILED(TerminalProtocolComServer::s_StopHookListening());
-                // Retire WTA recovery before persistence pumps messages or
-                // Windows tears down the master and its agent processes.
-                _app.Logic().ShutdownBackgroundServices();
                 _finalizeSessionPersistence();
                 _skipPersistence = true;
                 PostQuitMessage(0);
